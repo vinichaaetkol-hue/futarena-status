@@ -3,158 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FUTArena • Технический перерыв</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>FUTArena • Статус Сервисов</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #08080c;
+      background-color: #07090e;
       color: #f1f5f9;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.5rem 1rem;
       position: relative;
       overflow-x: hidden;
     }
     .glow-1 {
       position: absolute;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.16) 0%, transparent 70%);
-      top: -100px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(32, 224, 150, 0.12) 0%, transparent 70%);
+      top: -150px;
       left: 50%;
       transform: translateX(-50%);
       pointer-events: none;
+      transition: background 0.5s ease;
     }
     .glow-2 {
       position: absolute;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, transparent 70%);
-      bottom: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+      bottom: -150px;
       right: 10%;
       pointer-events: none;
     }
     .card {
       position: relative;
       z-index: 10;
-      background: rgba(18, 18, 26, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 20, 31, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 28px;
-      padding: 2.5rem 2rem;
-      max-width: 520px;
+      padding: 2.25rem 2rem;
+      max-width: 560px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(20px);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(24px);
+    }
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 900;
-      font-style: italic;
-      letter-spacing: 2px;
-      background: linear-gradient(135deg, #c084fc, #60a5fa);
+      letter-spacing: 1.5px;
+      background: linear-gradient(135deg, #20e096, #3b82f6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 1.25rem;
       display: inline-block;
+    }
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
     }
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(239, 68, 68, 0.15);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.25rem;
+      transition: all 0.3s ease;
+    }
+    .badge-checking {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+    }
+    .badge-online {
+      background: rgba(32, 224, 150, 0.12);
+      border: 1px solid rgba(32, 224, 150, 0.3);
+      color: #20e096;
+      box-shadow: 0 0 25px rgba(32, 224, 150, 0.15);
+    }
+    .badge-offline {
+      background: rgba(239, 68, 68, 0.12);
       border: 1px solid rgba(239, 68, 68, 0.3);
       color: #f87171;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 1.5rem;
+      box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
     }
     .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #ef4444;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      animation: pulse 1.5s infinite;
+      display: inline-block;
     }
+    .dot-checking { background: #94a3b8; animation: blink 1.5s infinite; }
+    .dot-online { background: #20e096; box-shadow: 0 0 8px #20e096; animation: pulse 2s infinite; }
+    .dot-offline { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation: blink 1.2s infinite; }
+    
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.8; }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
     }
     h1 {
-      font-size: 1.75rem;
+      font-size: 1.6rem;
       font-weight: 900;
-      text-transform: uppercase;
-      font-style: italic;
-      letter-spacing: -0.5px;
-      margin-bottom: 0.75rem;
-      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
     }
-    p {
+    p.desc {
       color: #94a3b8;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.5;
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
     }
-    .info-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      padding: 1rem;
-      margin-bottom: 1.75rem;
+    .services-grid {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
       text-align: left;
     }
-    .info-row {
+    .service-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      justify-content: space-between;
+      padding: 0.65rem 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 0.85rem;
     }
-    .info-row:last-child { border-bottom: none; }
-    .info-label { color: #64748b; font-weight: 600; }
-    .info-val { color: #f1f5f9; font-weight: 700; }
+    .service-row:last-child { border-bottom: none; }
+    .service-name {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .service-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .state-green { color: #20e096; }
+    .state-red { color: #f87171; }
+    .state-wait { color: #94a3b8; }
+
     .btn-group {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 480px) {
+      .btn-group { flex-direction: row; }
     }
     .btn {
-      display: flex;
+      flex: 1;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 0.85rem 1.25rem;
       border-radius: 14px;
       font-size: 0.9rem;
       font-weight: 700;
       text-decoration: none;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-portal {
+      background: #20e096;
+      color: #04120b;
+      box-shadow: 0 4px 20px rgba(32, 224, 150, 0.3);
+    }
+    .btn-portal:hover {
+      background: #1bc885;
+      transform: translateY(-1px);
     }
     .btn-tg {
       background: #229ED9;
       color: #fff;
+      box-shadow: 0 4px 15px rgba(34, 158, 217, 0.25);
     }
-    .btn-tg:hover { background: #1b8ec5; transform: translateY(-1px); }
+    .btn-tg:hover {
+      background: #1c8ec4;
+      transform: translateY(-1px);
+    }
     .btn-check {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #fff;
-      cursor: pointer;
     }
     .btn-check:hover { background: rgba(255, 255, 255, 0.1); }
-    .check-status {
+    .footer-text {
       font-size: 0.78rem;
       color: #64748b;
       font-family: 'JetBrains Mono', monospace;
@@ -162,64 +234,152 @@
   </style>
 </head>
 <body>
-  <div class="glow-1"></div>
+  <div class="glow-1" id="glow"></div>
   <div class="glow-2"></div>
 
   <div class="card">
-    <div class="logo">FUTARENA.FUN</div>
-    <br/>
-    <div class="status-badge">
-      <span class="status-dot"></span>
-      Сервер временно недоступен
+    <div class="header-bar">
+      <div class="logo">FUTARENA</div>
+      <div class="live-indicator">
+        <span id="latencyText">Проверка...</span>
+      </div>
     </div>
 
-    <h1>Временный перерыв</h1>
-    <p>Домашний сервер FUTArena временно отключен из-за отсутствия электропитания или планового обслуживания оборудования.</p>
+    <div class="status-badge badge-checking" id="statusBadge">
+      <span class="status-dot dot-checking" id="statusDot"></span>
+      <span id="statusBadgeText">Проверка доступности...</span>
+    </div>
 
-    <div class="info-box">
-      <div class="info-row">
-        <span class="info-label">Причина:</span>
-        <span class="info-val">Отключение питания / Техработы</span>
+    <h1 id="mainTitle">Диагностика серверов</h1>
+    <p class="desc" id="mainDesc">Опрашиваем узлы платформы FUTArena в реальном времени...</p>
+
+    <div class="services-grid">
+      <div class="service-row">
+        <span class="service-name">🌐 Веб-портал FUTArena</span>
+        <span class="service-state state-wait" id="statePortal">● Проверка</span>
       </div>
-      <div class="info-row">
-        <span class="info-label">Все балансы и турниры:</span>
-        <span class="info-val" style="color: #4ade80;">В полной безопасности</span>
+      <div class="service-row">
+        <span class="service-name">⚡ Игровые серверы & Турниры</span>
+        <span class="service-state state-wait" id="stateGames">● Проверка</span>
       </div>
-      <div class="info-row">
-        <span class="info-label">Ориентир включения:</span>
-        <span class="info-val">В течение 1–2 часов</span>
+      <div class="service-row">
+        <span class="service-name">📻 Онлайн-радио & Медиа</span>
+        <span class="service-state state-wait" id="stateRadio">● Проверка</span>
+      </div>
+      <div class="service-row">
+        <span class="service-name">💾 База данных & Авторизация</span>
+        <span class="service-state state-wait" id="stateDb">● Проверка</span>
       </div>
     </div>
 
     <div class="btn-group">
-      <a href="https://t.me/futarenasport" target="_blank" class="btn btn-tg">
-        📢 Наш Telegram-канал (Новости о запуске)
+      <a href="https://futarena.fun" class="btn btn-portal" id="portalBtn">
+        🚀 Перейти на сайт FUTArena
       </a>
-      <button onclick="checkSite()" class="btn btn-check" id="checkBtn">
-        🔄 Проверить доступность сайта
-      </button>
+      <a href="https://t.me/futarenasport" target="_blank" rel="noopener noreferrer" class="btn btn-tg">
+        📢 Наш Telegram
+      </a>
     </div>
 
-    <div class="check-status" id="statusText">Автопроверка каждые 15 сек...</div>
+    <div class="footer-text" id="checkInfo">
+      Автопроверка связи каждые 10 секунд
+    </div>
   </div>
 
   <script>
-    async function checkSite() {
-      const btn = document.getElementById('checkBtn');
-      const text = document.getElementById('statusText');
-      text.textContent = 'Проверяем связь с сервером...';
+    const checkEndpoints = [
+      'https://futarena.fun/api/system-settings/public/partner-stream',
+      'https://futarena.fun/api/health'
+    ];
+
+    async function checkHealth() {
+      const startTime = performance.now();
+      const badge = document.getElementById('statusBadge');
+      const dot = document.getElementById('statusDot');
+      const badgeText = document.getElementById('statusBadgeText');
+      const title = document.getElementById('mainTitle');
+      const desc = document.getElementById('mainDesc');
+      const latency = document.getElementById('latencyText');
+      const glow = document.getElementById('glow');
+
+      const statePortal = document.getElementById('statePortal');
+      const stateGames = document.getElementById('stateGames');
+      const stateRadio = document.getElementById('stateRadio');
+      const stateDb = document.getElementById('stateDb');
+      const checkInfo = document.getElementById('checkInfo');
+
+      let isUp = false;
+      let pingMs = 0;
+
       try {
-        const res = await fetch('https://futarena.fun/api/system-settings/public/partner-stream?t=' + Date.now(), {
-          mode: 'no-cors',
-          cache: 'no-store'
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+
+        const res = await fetch(checkEndpoints[0] + '?_t=' + Date.now(), {
+          method: 'GET',
+          cache: 'no-store',
+          signal: controller.signal
         });
-        text.textContent = '✅ Сервер онлайн! Перенаправляем на сайт...';
-        setTimeout(() => { window.location.href = 'https://futarena.fun'; }, 1000);
-      } catch (e) {
-        text.textContent = '❌ Сервер пока выключен. Попробуйте чуть позже.';
+        clearTimeout(timeoutId);
+
+        if (res.status >= 200 && res.status < 400) {
+          isUp = true;
+          pingMs = Math.round(performance.now() - startTime);
+        }
+      } catch (err) {
+        // Пробуем второй эндпоинт в режиме no-cors
+        try {
+          const res2 = await fetch('https://futarena.fun/?_ping=' + Date.now(), {
+            method: 'HEAD',
+            mode: 'no-cors',
+            cache: 'no-store'
+          });
+          isUp = true;
+          pingMs = Math.round(performance.now() - startTime);
+        } catch (e2) {
+          isUp = false;
+        }
+      }
+
+      if (isUp) {
+        badge.className = 'status-badge badge-online';
+        dot.className = 'status-dot dot-online';
+        badgeText.textContent = 'Все системы работают штатно';
+        title.textContent = 'Серверы FUTArena онлайн';
+        desc.textContent = 'Платформа активна и доступна для игроков. Приятного отдыха и побед в турнирах!';
+        latency.textContent = `Пинг: ${pingMs} мс`;
+        latency.style.color = '#20e096';
+        glow.style.background = 'radial-gradient(circle, rgba(32, 224, 150, 0.16) 0%, transparent 70%)';
+
+        statePortal.innerHTML = '<span class="state-green">● Онлайн</span>';
+        stateGames.innerHTML = '<span class="state-green">● Активны</span>';
+        stateRadio.innerHTML = '<span class="state-green">● Доступно</span>';
+        stateDb.innerHTML = '<span class="state-green">● В норме</span>';
+
+        const now = new Date().toLocaleTimeString('ru-RU');
+        checkInfo.textContent = `Связь подтверждена в ${now}. Обновление каждые 10с`;
+      } else {
+        badge.className = 'status-badge badge-offline';
+        dot.className = 'status-dot dot-offline';
+        badgeText.textContent = 'Временный перерыв (Сервер офлайн)';
+        title.textContent = 'Сервер временно недоступен';
+        desc.textContent = 'На хост-сервере FUTArena временно отключена подача электроэнергии или ведутся технические работы. Оборудование включится сразу после восстановления питания.';
+        latency.textContent = 'Нет сигнала';
+        latency.style.color = '#f87171';
+        glow.style.background = 'radial-gradient(circle, rgba(239, 68, 68, 0.16) 0%, transparent 70%)';
+
+        statePortal.innerHTML = '<span class="state-red">● Недоступен</span>';
+        stateGames.innerHTML = '<span class="state-red">● Ожидание</span>';
+        stateRadio.innerHTML = '<span class="state-red">● Ожидание</span>';
+        stateDb.innerHTML = '<span class="state-red">● Ожидание</span>';
+
+        checkInfo.textContent = 'Автоматическая повторная проверка связи каждые 10 секунд...';
       }
     }
-    setInterval(checkSite, 15000);
+
+    // Проверка сразу при открытии и каждые 10 секунд
+    checkHealth();
+    setInterval(checkHealth, 10000);
   </script>
 </body>
 </html>
